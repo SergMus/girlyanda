@@ -2,6 +2,7 @@ import { RECIPIENT, textField } from './submission-request.mjs';
 import { findCatalogVariant } from '../src/app/catalog/assortment.ts';
 import { priceLabel } from '../src/app/catalog/products.ts';
 import { lineTotalKopiykas, orderTotalKopiykas } from '../src/app/orders/order-pricing.ts';
+import { ORDER_TERMS } from '../src/app/orders/order-terms.ts';
 import { hasMinimumPhoneDigits } from '../src/app/shared/phone-number.ts';
 
 export const ORDER_SUBMISSION = {
@@ -83,6 +84,7 @@ function orderMessage(data) {
         'Телефон: ' + phone,
         'Місто: ' + city,
         'Відділення або адреса: ' + delivery,
+        ORDER_TERMS.payment,
         '',
         'Товари:',
         ...items.map((item, index) =>

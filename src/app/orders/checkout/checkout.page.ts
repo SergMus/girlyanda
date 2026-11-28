@@ -4,6 +4,7 @@ import { priceLabel, variantLabel } from '../../catalog/products';
 import { field } from '../../shared/form-data';
 import { hasMinimumPhoneDigits } from '../../shared/phone-number';
 import { CartStore } from '../cart.store';
+import { ORDER_TERMS } from '../order-terms';
 import { SubmissionGateway } from '../submission.gateway';
 
 @Component({
@@ -26,6 +27,7 @@ export class CheckoutPage {
   readonly error = signal('');
   readonly priceLabel = priceLabel;
   readonly variantLabel = variantLabel;
+  readonly orderTerms = ORDER_TERMS;
 
   async submit(event: SubmitEvent): Promise<void> {
     event.preventDefault();

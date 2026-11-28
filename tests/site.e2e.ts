@@ -260,6 +260,8 @@ test('фільтр, вибір артикула, медіа й надсилан�
   await expect(page.locator('.detail-image img')).toHaveAttribute('src', /promin-100-warm-white\.webp$/);
   await expect(page.getByText('Артикул GY-P100-WW-WH')).toBeVisible();
   await expect(page.getByText('У наявності', { exact: true })).toBeVisible();
+  await page.getByText('Доставка й оплата', { exact: true }).click();
+  await expect(page.getByText(/Оплата при отриманні \(накладений платіж\)/)).toBeVisible();
   await page.getByRole('button', { name: 'До кошика', exact: true }).click();
   await page.getByRole('link', { name: 'Переглянути кошик' }).click();
   await expect(page).toHaveURL(/\/koshyk$/);
@@ -278,6 +280,8 @@ test('фільтр, вибір артикула, медіа й надсилан�
   await page.getByRole('link', { name: 'Оформити замовлення' }).click();
   const summary = page.getByRole('complementary', { name: 'Ваше замовлення' });
   const items = summary.getByRole('listitem');
+  await expect(summary.getByText('Оплата при отриманні (накладений платіж)')).toBeVisible();
+  await expect(summary.getByText(/Вартість доставки та можливі комісії узгодимо телефоном/)).toBeVisible();
   await expect(items).toHaveCount(2);
   await expect(items.first().locator('.item-number')).toHaveText('1.');
   await expect(items.first()).toContainText(/2 шт\. × 1\s893,41\s(?:грн|₴)/);
@@ -316,6 +320,7 @@ test('фільтр, вибір артикула, медіа й надсилан�
   const receiptHeading = page.getByRole('heading', { name: /^Замовлення [A-F0-9]{8} надіслано$/ });
   await expect(receiptHeading).toBeVisible();
   await expect(receiptHeading).toBeFocused();
+  await expect(page.getByRole('status').getByText(/Оплата при отриманні \(накладений платіж\)/)).toBeVisible();
   await expect(page.getByRole('link', { name: 'Кошик, товарів: 0' })).toBeVisible();
   expect(submissions).toHaveLength(2);
   expect(submissions[0]).toMatchObject({

@@ -10,7 +10,7 @@
     <div class="checkout-state" role="status">
       <span class="receipt-mark" aria-hidden="true">✓</span>
       <h2 #receiptHeading tabindex="-1">Замовлення {{ receipt() }} надіслано</h2>
-      <p>Ми зв’яжемося з вами, щоб підтвердити наявність і узгодити оплату та доставку.</p>
+      <p>{{ orderTerms.payment }}. {{ orderTerms.delivery }}</p>
       <a class="button primary" routerLink="/katalog">Повернутися до каталогу</a>
     </div>
   } @else if (cart.hasUnavailable()) {
@@ -94,7 +94,10 @@
               <dd>{{ cart.total() === null ? 'Уточнюється' : priceLabel(cart.total()) }}</dd>
             </div>
           </dl>
-          <p>Вартість доставки узгодимо під час підтвердження.</p>
+          <p>
+            <strong>{{ orderTerms.payment }}</strong>
+          </p>
+          <p>{{ orderTerms.delivery }}</p>
         </div>
       </aside>
 

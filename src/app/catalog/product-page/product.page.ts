@@ -14,6 +14,7 @@ import {
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { CartStore } from '../../orders/cart.store';
+import { ORDER_TERMS } from '../../orders/order-terms';
 import { CatalogRepository } from '../catalog.repository';
 import { CATEGORIES } from '../categories';
 import { AVAILABILITY_LABELS, GLOW_OPTIONS, priceLabel, selectVariant, WIRE_OPTIONS } from '../products';
@@ -60,6 +61,7 @@ export class ProductPage {
   readonly wireOptions = WIRE_OPTIONS;
   readonly glowOptions = GLOW_OPTIONS;
   readonly availabilityLabels = AVAILABILITY_LABELS;
+  readonly orderTerms = ORDER_TERMS;
   readonly status = signal('');
 
   constructor() {

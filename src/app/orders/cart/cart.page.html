@@ -109,7 +109,7 @@
         @if (cart.hasUnavailable()) {
           <p class="cart-blocked">Видаліть недоступні товари, щоб продовжити оформлення.</p>
         } @else {
-          <p class="cart-delivery">Вартість доставки узгодимо під час підтвердження.</p>
+          <p class="cart-delivery">{{ orderTerms.payment }}. {{ orderTerms.delivery }}</p>
           <a class="button cart-checkout" routerLink="/zamovlennia">
             Оформити замовлення
             <gy-icon name="arrow-right" />
